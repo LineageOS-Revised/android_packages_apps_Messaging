@@ -40,6 +40,7 @@ import com.android.messaging.util.BuglePrefsKeys;
 import com.android.messaging.util.LogUtil;
 import com.android.messaging.util.PhoneUtils;
 import com.android.messaging.util.Trace;
+import com.google.android.material.color.DynamicColors;
 
 import java.lang.Thread.UncaughtExceptionHandler;
 
@@ -55,6 +56,7 @@ public class BugleApplication extends Application implements UncaughtExceptionHa
     public void onCreate() {
         Trace.beginSection("app.onCreate");
         super.onCreate();
+        DynamicColors.applyToActivitiesIfAvailable(this);
 
         FactoryImpl.register(getApplicationContext(), this);
 

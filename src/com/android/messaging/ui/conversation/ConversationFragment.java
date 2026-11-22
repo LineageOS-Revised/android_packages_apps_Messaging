@@ -109,6 +109,7 @@ import com.android.messaging.util.TextUtil;
 import com.android.messaging.util.UiUtils;
 import com.android.messaging.util.UriUtil;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
@@ -893,7 +894,7 @@ public class ConversationFragment extends Fragment implements ConversationDataLi
             return true;
         } else if (itemId == R.id.action_delete) {
             if (isReadyForDeleteAction()) {
-                new AlertDialog.Builder(getActivity(), R.style.AlertDialogTheme)
+                new MaterialAlertDialogBuilder(getActivity())
                         .setTitle(getResources().getQuantityString(
                                 R.plurals.delete_conversations_confirmation_dialog_title, 1))
                         .setPositiveButton(R.string.delete_conversation_confirmation_button,
@@ -1200,7 +1201,7 @@ public class ConversationFragment extends Fragment implements ConversationDataLi
         }
         if (isReadyForDeleteAction()) {
             final int count = messageIds.size();
-            final AlertDialog.Builder builder = new AlertDialog.Builder(getActivity())
+            final AlertDialog.Builder builder = new MaterialAlertDialogBuilder(getActivity())
                     .setTitle(getResources().getQuantityString(
                             R.plurals.delete_selected_messages_confirmation_dialog_title,
                             count, count))
@@ -1535,7 +1536,7 @@ public class ConversationFragment extends Fragment implements ConversationDataLi
             final ComposeMessageView composeMessageView, final String conversationId,
             final Activity activity, final boolean tooManyVideos) {
         final AlertDialog.Builder builder =
-                new AlertDialog.Builder(activity)
+                new MaterialAlertDialogBuilder(activity)
                     .setTitle(R.string.mms_attachment_limit_reached);
 
         if (sending) {
